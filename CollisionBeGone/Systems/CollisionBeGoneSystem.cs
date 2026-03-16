@@ -94,6 +94,7 @@ namespace CollisionBeGone
 
         private bool ShouldClearBlocker(CarCurrentLane currentLane, Blocker blocker)
         {
+            var setting = Mod.m_Setting;
             // 1. 如果没有阻碍者，不需要处理
             if (blocker.m_Blocker == Entity.Null)
                 return false;
@@ -127,20 +128,20 @@ namespace CollisionBeGone
                 {
                     return false; // 保留紧急车辆的阻碍
                 }
-                return true;
+                return setting.IgnoreCars;
             }
 
             // 6. 如果阻碍者是自行车，清除
             if (EntityManager.HasComponent<Bicycle>(blocker.m_Blocker))
             {
-                return true;
+                return setting.IgnoreBicycles;
             }
 
             // 7. 如果阻碍者是行人（Human/Creature），清除
             if (EntityManager.HasComponent<Game.Creatures.Human>(blocker.m_Blocker) ||
                 EntityManager.HasComponent<Game.Creatures.Creature>(blocker.m_Blocker))
             {
-                return true;
+                return setting.IgnorePedestrians;
             }
 
             // 8. 其他未知情况保留
